@@ -482,7 +482,7 @@ function createTree3D(stage, hooks = {}) {
      注意：Webhook 網址寫在前端等於公開，請先到 Discord 刪除舊的並建立新的，
      再貼到下面。
      ========================================== */
-    const NOTIFY_URL = "https://script.google.com/macros/s/AKfycbz9a4WWKCMagNGX6LeUK6fbKBTsvLSRkQHL_4RTF0Qi2F4F0QJpVuVmkq9UKe4rdep9Pw/exec";
+    const NOTIFY_URL = "https://script.google.com/macros/s/AKfycbzlZ9mMvc5frY7N53drf3y0T-YjyYxxF9388L57xQ_Mv1kkn4zld-14C-dSRF_3N7l0nQ/exec";
 
   document.querySelectorAll('.gift-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
