@@ -482,7 +482,7 @@ function createTree3D(stage, hooks = {}) {
      注意：Webhook 網址寫在前端等於公開，請先到 Discord 刪除舊的並建立新的，
      再貼到下面。
      ========================================== */
-  const WEBHOOK_URL = "請貼上新的 Discord Webhook 網址";
+  const NOTIFY_URL = "https://script.google.com/macros/s/AKfycbzRlGqXud1i311cMXxc8juoI2e92t_Hg5Www5RjxJsGQHZph8R9bvQIk074e60lbNBJPg/exec";
 
   document.querySelectorAll('.gift-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -493,14 +493,13 @@ function createTree3D(stage, hooks = {}) {
       btn.classList.add('chosen');
       status.textContent = `已為你登記「${choice}」，聖誕老人收到囉！`;
 
-      if (!WEBHOOK_URL.startsWith('https://')) return;
+      if (!NOTIFY_URL.startsWith('https://')) return;
       try {
-        await fetch(WEBHOOK_URL, {
+        await fetch(NOTIFY_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            content: `🎄 **聖誕禮物選擇通知**\n對方剛剛選擇了：**${choice}**`
-          })
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ choice })
         });
       } catch (e) {
         console.error('傳送失敗', e);
