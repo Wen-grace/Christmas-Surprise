@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="A little Christmas mission, prepared just for you.">
+  <title>Operation Christmas · 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Operation Christmas home"><span class="brand-mark">✳</span> NORTH POLE / FIELD OFFICE</a>
+    <div class="top-actions">
+    <span class="mission-id">XMAS-2026-001</span>
+    <!-- 新增的音樂開關 -->
+    <button class="sound-toggle" id="musicToggle">♪ 音樂 OFF</button>
+    <!-- 原本的音效開關 -->
+    <button class="sound-toggle" id="soundToggle">♫ 音效 ON</button>
+  </div>
+
+<!-- 放在 </body> 前即可，把 src 換成你的聖誕爵士樂 MP3 檔案或網址 -->
+<audio id="bgmAudio" src="christmas-jazz.mp3" loop preload="auto"></audio>
+  </header>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-meta"><span id="progressLabel">MISSION PROGRESS</span><span id="progressValue">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <section class="screen active" id="screen-start">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> CLASSIFIED CHRISTMAS MISSION · 2026</p>
+          <h1>A Christmas<br><em>Mission.</em></h1>
+          <p class="lead">今年有一份禮物無法自動送達。<br>系統指定你，成為本次任務的執行者。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="startBtn">ACCEPT MISSION <span>↗</span></button>
+            <span class="micro-note">EST. TIME: 3–5 MINUTES</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="聖誕樹與任務資料插畫">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="tree-star">✦</div>
+          <div class="hero-tree"><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="tree-glow"></div>
+          <div class="floating-tag tag-top">GIFT STATUS <strong>LOCKED</strong></div>
+          <div class="floating-tag tag-bottom">RECIPIENT <strong>YOU?</strong></div>
+        </div>
+      </div>
+      <div class="start-footer"><span>CONFIDENTIAL · FOR ONE RECIPIENT ONLY</span><span>SCROLL NOT REQUIRED ↓</span></div>
+    </section>
+
+    <section class="screen" id="screen-identity">
+      <div class="section-heading">
+        <p class="eyebrow">01 / IDENTITY CHECK</p>
+        <h2>先確認一下，<em>你是誰？</em></h2>
+        <p>聖誕老人最近記性不太好。請協助系統完成基本資料驗證</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span id="identityCount">QUESTION 01 / 03</span><span class="tiny-pill">WARM-UP</span></div>
+        <h3 id="identityQuestion"></h3>
+        <div class="answers" id="identityAnswers"></div>
+        <p class="feedback" id="identityFeedback" aria-live="polite"></p>
+        <div class="quiz-bottom"><span>選一個你覺得最合理的答案</span><button class="btn btn-dark" id="identityNext" disabled>CONTINUE →</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-memory">
+      <div class="section-heading">
+        <p class="eyebrow">02 / MEMORY TEST</p>
+        <h2>接下來，考考你的<em>記憶力</em></h2>
+        <p>五道專屬題目。放心，這不是期末考，答錯也不會被當掉</p>
+      </div>
+      <div class="memory-layout">
+        <aside class="memory-aside">
+          <div class="memory-stamp">MEMORY<br>ARCHIVE</div>
+          <p>系統正在讀取你們的共同資料</p>
+          <div class="memory-dots" id="memoryDots"><i class="current"></i><i></i><i></i><i></i><i></i></div>
+          <span class="micro-note">5 QUESTIONS · NO PRESSURE</span>
+        </aside>
+        <div class="quiz-card memory-card">
+          <div class="quiz-top"><span id="memoryCount">MEMORY 01 / 05</span><span class="tiny-pill">PERSONAL DATA</span></div>
+          <h3 id="memoryQuestion"></h3>
+          <div class="answers" id="memoryAnswers"></div>
+          <p class="feedback" id="memoryFeedback" aria-live="polite"></p>
+          <div class="quiz-bottom"><span id="memoryHint">請選出你記得的答案。</span><button class="btn btn-dark" id="memoryNext" disabled>NEXT MEMORY →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-error">
+      <div class="error-panel">
+        <div class="error-icon">!</div>
+        <p class="eyebrow danger-eyebrow">03 / UNEXPECTED SYSTEM BEHAVIOR</p>
+        <h2>Uh-oh. <em>System Error.</em></h2>
+        <div class="terminal-window">
+          <div class="terminal-bar"><span></span><span></span><span></span><b>christmas_core.exe</b></div>
+          <div class="terminal-content" id="errorTerminal">
+            <p>&gt; All memory checks completed.</p>
+            <p>&gt; Preparing gift delivery...</p>
+            <p class="terminal-warning">&gt; WARNING: unusual sender activity detected.</p>
+            <p>&gt; Checking sender identity<span class="typing-cursor">_</span></p>
+          </div>
+        </div>
+        <p class="error-description">系統偵測到有人花了不少時間準備這份禮物。<br>不奇怪的是，這個人似乎對收件人有<strong>一點點特別關注</strong>。</p>
+        <p class="error-question">是否忽略這個可疑訊息並繼續任務？</p>
+        <div class="choice-row">
+          <button class="btn btn-primary" id="errorYes">YES, I'M BRAVE</button>
+          <button class="btn btn-outline" id="errorNo">NO, I'M SCARED</button>
+        </div>
+        <p class="error-reply" id="errorReply" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-unlock">
+      <div class="section-heading centered">
+        <p class="eyebrow">04 / FINAL AUTHENTICATION</p>
+        <h2>最後一道程序。<em>輸入通關密語。</em></h2>
+        <p>提示：這個密碼是我給你的暱稱。<br>（不是我的秘密，雖然我在你面前好像也沒有了。）</p>
+      </div>
+      <div class="unlock-card">
+        <div class="lock-illustration">♧</div>
+        <label for="giftPassword">SECRET ACCESS CODE</label>
+        <div class="password-row"><input id="giftPassword" type="text" autocomplete="off" placeholder="輸入密碼..." maxlength="40"><button class="btn btn-primary" id="unlockBtn">UNLOCK</button></div>
+        <p class="feedback" id="passwordFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-tree">
+      <div class="tree-screen">
+        <p class="eyebrow">05 / GIFT UNLOCKED</p>
+        <h2>Your Christmas<br><em>is loading...</em></h2>
+        <div class="tree-stage">
+          <div class="tree-code" id="treeCode" aria-label="ASCII 聖誕樹"></div>
+          <div class="tree-star-large" id="treeStar">✦</div>
+          <div class="tree-lights" id="treeLights"></div>
+          <div class="tree-trunk"></div>
+          <div class="tree-base-glow"></div>
+        </div>
+        <div class="loading-status" id="treeStatus">INITIALIZING CHRISTMAS TREE...</div>
+        <button class="btn btn-primary" id="treeContinue" hidden>CLAIM YOUR GIFT →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-final">
+      <div class="final-wrap">
+        <p class="eyebrow">06 / A LITTLE SOMETHING FOR YOU</p>
+        <div class="letter">
+          <div class="letter-top"><span>TO: YOU</span><span>DEC 25, 2026</span></div>
+          <div class="letter-seal">✳</div>
+          <h2>Merry<br><em>Christmas.</em></h2>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-sign">— from someone who wishes you a lovely Christmas <span>✦</span></div>
+        </div>
+        <div class="physical-gift">
+        <div class="gift-icon">🎁</div>
+        <div>
+          <p class="eyebrow">BONUS GIFT</p>
+          <h3>Wait... there's a physical gift.</h3>
+          <p id="physicalGiftText">這份禮物不只存在於螢幕裡。請直接點選你想要的驚喜：</p>
+          
+          <!-- 新增的禮物選擇按鈕 -->
+          <div class="gift-choices" id="giftChoices">
+            <button class="btn btn-outline gift-btn" data-gift="A - 星巴克">A. 星巴克</button>
+            <button class="btn btn-outline gift-btn" data-gift="B - 盲盒">B. 盲盒</button>
+          </div>
+          <p class="gift-status" id="giftStatus" style="margin-top:10px; font-size:12px; color:#d5ad62;"></p>
+        </div>
+        </div>
+        <button class="btn btn-outline final-replay" id="replayBtn">↻ REPLAY MISSION</button>
+        <p class="closing-note">MISSION COMPLETE · THANK YOU FOR PLAYING</p>
+      </div>
+    </section>
+
+    <footer class="site-footer"><span>© NORTH POLE SPECIAL DELIVERY</span><span>MADE WITH A LITTLE EXTRA CARE ✳</span></footer>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
