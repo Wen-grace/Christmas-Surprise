@@ -546,8 +546,6 @@ function createTree3D(stage, hooks = {}) {
     if(!soundOn)return;
     try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}
   }
-  $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").setAttribute("aria-pressed",String(soundOn));$("soundToggle").querySelector("span").textContent="音效 "+(soundOn?"ON":"OFF");beep(740);});
-
   /* ==========================================
      題目
      ========================================== */
