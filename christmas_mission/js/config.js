@@ -8,7 +8,7 @@
  * not secure authentication: visitors can inspect client-side source code.
  */
 window.MISSION_CONFIG = {
-  ACCESS_CODE: "1",
+  ACCESS_CODE: "髒髒湊湊的臭直女",
 
   IDENTITY_QUESTIONS: [
     {
