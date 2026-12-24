@@ -28,7 +28,7 @@ window.MISSION_CONFIG = {
     {
       question: "本次任務最重要的通關能力是？",
       options: ["超強記憶力", "敏銳觀察力", "一點點運氣", "願意看到最後的耐心"],
-      answer: 4,
+      answer: 3,
       correctText: "恭喜！你已具備領取神秘禮物的基本資格。",
       wrongText: "答案不重要，能玩到這裡已經很給面子了（笑）。"
     }
@@ -37,7 +37,7 @@ window.MISSION_CONFIG = {
   MEMORY_QUESTIONS: [
     {
       question: "我最近最常說的口頭禪是...？",
-      options: ["選項 A：休想!!", "選項：殺毀", "選項 C：那怎麼了", "選項 D：喔可能吧"],   
+      options: ["選項 A：休想!!", "選項 B：殺毀", "選項 C：那怎麼了", "選項 D：喔可能吧"],   
       answer: 2,
       correctText: "記性不錯嘛！看來有認真聽我說話。",
       wrongText: "記憶資料有點模糊，可能需要重新複習一下ww。"
